@@ -161,6 +161,64 @@ describe("GET /media", () => {
   });
 });
 
+describe("GET /media?sort=rating", () => {
+  // Created in this order, so ids grow from A to F.
+  beforeEach(async () => {
+    const items = [
+      { title: "A", status: "completed", rating: 3 },
+      { title: "B", status: "planned" },
+      { title: "C", status: "completed", rating: 5 },
+      { title: "D", status: "completed" },
+      { title: "E", status: "completed", rating: 3 },
+      { title: "F", status: "in_progress" },
+    ];
+    for (const item of items) {
+      await agent.post("/media").send({ ...item, type: "book" });
+    }
+  });
+
+  const titles = (res: { body: { items: { title: string }[] } }) =>
+    res.body.items.map((item) => item.title);
+
+  it("puts the highest rating first by default", async () => {
+    const res = await agent.get("/media?sort=rating");
+
+    expect(titles(res)).toEqual(["C", "A", "E", "B", "D", "F"]);
+  });
+
+  it("puts the lowest rating first with order=asc", async () => {
+    const res = await agent.get("/media?sort=rating&order=asc");
+
+    expect(titles(res)).toEqual(["A", "E", "C", "B", "D", "F"]);
+  });
+
+  it("combines with the status filter and the pages", async () => {
+    const res = await agent.get(
+      "/media?status=completed&sort=rating&page=2&perPage=2",
+    );
+
+    expect(titles(res)).toEqual(["E", "D"]);
+    expect(res.body).toMatchObject({ totalItems: 4, totalPages: 2 });
+  });
+
+  it("returns an empty list when nothing matches", async () => {
+    await prisma.mediaItem.deleteMany();
+
+    const res = await agent.get("/media?sort=rating");
+
+    expect(res.body).toMatchObject({ items: [], totalItems: 0 });
+  });
+
+  it.each(["sort=title", "sort=rating&order=up", "order=asc"])(
+    "rejects %s",
+    async (query) => {
+      const res = await agent.get(`/media?${query}`);
+
+      expect(res.status).toBe(400);
+    },
+  );
+});
+
 describe("another user's items", () => {
   beforeEach(async () => {
     const otherAgent = request.agent(app);

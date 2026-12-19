@@ -30,7 +30,7 @@ The code does more than the rules above. These are implementation choices, not p
 - An edit must change at least one field. Unknown fields are rejected.
 - The title is trimmed and is 1 to 100 characters long. The default status is `planned`.
 - Another user's item answers 404.
-- The list is paginated (`page` from 1, `perPage` 1 to 100, default 20), sorted by newest `createdAt` and then newest `id`, and can be filtered by status.
+- The list is paginated (`page` from 1, `perPage` 1 to 100, default 20), sorted by newest `createdAt` and then newest `id`, and can be filtered by status. It can instead be ordered by rating (`sort=rating`, `order` `desc` by default or `asc`), with unrated items last and ties by smallest `id`.
 - The email is unique and lowercased. The password is at least 8 characters. A wrong password and an unknown email give the same 401.
 - A session lasts 7 days from login and is not extended by use. Each login creates a new session. Logout ends only the current session.
 
