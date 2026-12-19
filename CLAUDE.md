@@ -40,6 +40,8 @@ Schemas (Zod 4):
 
 ## Docs
 
+- `docs/openapi.yaml`: the hand-written OpenAPI description, served with Swagger UI at `/docs`. **A change to an endpoint (route, fields, rules, status codes) updates `docs/openapi.yaml` in the same commit.** `npm test` (`src/docs.test.ts`) checks only that the set of routes matches; everything inside an endpoint is kept in step by this rule alone. A new router is mounted through `apiRouters` in `src/app.ts`, so that test sees it.
+
 - `PRD.md`: what the product does, for whom, and its business rules, including the open questions. Read it before changing behaviour: the completion rule, ratings, list filters, sessions or validation limits.
 - `ROADMAP.md`: planned tasks in priority order. Read it when choosing what to work on next or when a change touches a planned task.
 - `specs/`: one spec per feature (goal, done-when behaviour, edge cases, out of scope, open questions). Read the feature's spec before building or changing that feature.

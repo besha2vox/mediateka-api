@@ -36,6 +36,7 @@ Done when:
 - A new endpoint with no description, or a description of an endpoint that no longer exists, fails `npm test`.
 - A change inside an endpoint (fields, rules, status codes) passes `npm test`; only the `CLAUDE.md` rule keeps the description in step.
 - `500` is not listed on any endpoint.
+- `/docs` serves only the page, the description and the Swagger UI files the page loads. The rest of the `swagger-ui-dist` package (`package.json`, source maps, `oauth2-redirect.html`) answers `404`.
 
 ## Out of scope
 
@@ -47,7 +48,7 @@ Done when:
 
 ## Open questions
 
-1. Are `/docs` and `/docs/openapi.yaml` themselves listed in the description, and does the route check count them?
-2. Is the response to an unknown route (`404 { message: "Route not found" }`) described anywhere?
-3. In production the session cookie is `Secure`. Is production served only over HTTPS? Over plain HTTP, logging in from the page would not keep the session.
+1. ~~Are `/docs` and `/docs/openapi.yaml` themselves listed in the description, and does the route check count them?~~ Decided: neither.
+2. ~~Is the response to an unknown route (`404 { message: "Route not found" }`) described anywhere?~~ Decided: no.
+3. ~~In production the session cookie is `Secure`. Is production served only over HTTPS?~~ Decided: yes, production is HTTPS only. The description says in one sentence that logging in from the page works only over HTTPS in production.
 4. PRD open question 1 may change the behaviour the description states (`completedAt`, clearing a rating, the 7-day session, pagination limits). Until the customer answers, the description follows the code.
