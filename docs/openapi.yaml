@@ -140,7 +140,7 @@ paths:
       tags: [media]
       summary: List your media items
       description: |
-        Returns one page of your items, sorted by newest `createdAt`, then newest `id`. Filter by `status` to see only items with that status.
+        Returns one page of your items, sorted by newest `createdAt`, then newest `id`. Filter by `status` or `type` to see only items with that status or type; the filters combine, and the totals and pages count only the filtered items.
 
         With `sort=rating` the items are ordered by `rating` instead, in the direction given by `order`. Items without a rating come after all rated items in both directions. Items with the same rating, and items without a rating, are ordered by `id`, smallest first. The ordering applies across all pages of the filtered list.
       security:
@@ -150,6 +150,11 @@ paths:
           in: query
           schema:
             $ref: "#/components/schemas/MediaStatus"
+        - name: type
+          in: query
+          description: Only items of this type. One type per request, lowercase.
+          schema:
+            $ref: "#/components/schemas/MediaType"
         - name: sort
           in: query
           description: Order the list by this field instead of the newest first.
@@ -200,7 +205,7 @@ paths:
                 totalItems: 1
                 totalPages: 1
         "400":
-          description: Invalid `status`, `sort`, `order`, `page` or `perPage`, or `order` without `sort`.
+          description: Invalid `status`, `type` (unknown, empty, another case or repeated), `sort`, `order`, `page` or `perPage`, or `order` without `sort`.
           content:
             application/json:
               schema:

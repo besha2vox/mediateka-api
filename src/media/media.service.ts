@@ -28,6 +28,7 @@ export type MediaItem = Prisma.MediaItemGetPayload<{
 
 type ListParams = {
   status?: MediaStatusValue;
+  type?: ListMediaQuery["type"];
   sort?: ListMediaQuery["sort"];
   order?: ListMediaQuery["order"];
   page: number;
@@ -44,9 +45,9 @@ type MediaPage = {
 
 export async function list(
   userId: number,
-  { status, sort, order, page, perPage }: ListParams,
+  { status, type, sort, order, page, perPage }: ListParams,
 ): Promise<MediaPage> {
-  const where = { userId, status };
+  const where = { userId, status, type };
   // Unrated items come last in both directions; ties go by id, smallest first.
   const orderBy: Prisma.MediaItemOrderByWithRelationInput[] =
     sort === "rating"
