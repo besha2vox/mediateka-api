@@ -41,3 +41,4 @@ Schemas (Zod 4):
 ## Docs
 
 - `PRD.md`: what the product does, for whom, and its business rules, including the open questions. Read it before changing behaviour: the completion rule, ratings, list filters, sessions or validation limits.
+- `ROADMAP.md`: planned tasks in priority order. Read it when choosing what to work on next or when a change touches a planned task.
