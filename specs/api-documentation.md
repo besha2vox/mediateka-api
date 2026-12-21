@@ -26,6 +26,7 @@ Done when:
   - the list is paginated (`page` from 1, `perPage` 1 to 100, default 20), sorted by newest `createdAt` then newest `id`, and filterable by `status`;
   - the email is unique and lowercased; the password is at least 8 characters;
   - a session lasts 7 days from login and is not extended by use.
+- These descriptions follow the code, not PRD open question 1. If the customer's answer changes any of this behaviour (`completedAt`, clearing a rating, the 7-day session, pagination limits), the change that implements it updates `docs/openapi.yaml` in the same commit, by the `CLAUDE.md` rule.
 - `npm test` fails when the set of routes (method and path) in the app differs from the set in `docs/openapi.yaml`.
 - `CLAUDE.md` holds the rule that a change to an endpoint updates `docs/openapi.yaml` in the same commit.
 - `README.md` has one line pointing to `http://localhost:3000/docs`.
@@ -51,4 +52,3 @@ Done when:
 1. ~~Are `/docs` and `/docs/openapi.yaml` themselves listed in the description, and does the route check count them?~~ Decided: neither.
 2. ~~Is the response to an unknown route (`404 { message: "Route not found" }`) described anywhere?~~ Decided: no.
 3. ~~In production the session cookie is `Secure`. Is production served only over HTTPS?~~ Decided: yes, production is HTTPS only. The description says in one sentence that logging in from the page works only over HTTPS in production.
-4. PRD open question 1 may change the behaviour the description states (`completedAt`, clearing a rating, the 7-day session, pagination limits). Until the customer answers, the description follows the code.
