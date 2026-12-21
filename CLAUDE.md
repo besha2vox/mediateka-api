@@ -4,11 +4,12 @@ REST API for a personal media list. Each feature folder (`src/auth`, `src/media`
 
 ## Checks
 
-Run after every change. All three are read-only and passed on a clean checkout:
+Run after every change. All four passed on a clean checkout:
 
 - `npm run typecheck`
 - `npm run lint`
 - `npm run format:check` (also covers Markdown; `npm run format` fixes it)
+- `npm test` (rebuilds the gitignored `test.db`; the other three are read-only)
 
 ## Reuse before writing
 
